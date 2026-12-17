@@ -9,6 +9,7 @@
 #include "control/controlobject.h"
 #include "effects/backends/builtin/cfxfiltereffect.h"
 #include "effects/chains/quickeffectchain.h"
+#include "effects/effectparameter.h"
 #include "effects/effectslot.h"
 #include "effects/effectsmanager.h"
 #include "effects/presets/effectpreset.h"
