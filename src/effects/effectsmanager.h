@@ -131,6 +131,10 @@ class EffectsManager {
     // creating it any later would leave those proxies pointing at nothing.
     std::unique_ptr<ControlPushButton> m_pEqMode;
 
+    // [BiteDJ],cfx_mode — what the CFX knobs do, see effects/cfxmode.h.
+    // Here for the same reason as m_pEqMode: the CFX Filter effect polls it.
+    std::unique_ptr<ControlPushButton> m_pCfxMode;
+
     // The master Graphic EQ's band gains, mirrored into mixxx.cfg as they
     // change so they survive a power-off (see setup()).
     std::vector<std::unique_ptr<ControlProxy>> m_masterEqBands;

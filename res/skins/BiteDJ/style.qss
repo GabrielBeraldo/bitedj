@@ -621,6 +621,43 @@ WPushButton[value="1"]:hover {
   text-transform: uppercase;
 }
 
+/* CFX mode for the controller's filter knobs: one button that cycles
+ * Filter / Crush / Sweep. Outlined in the panel's accent while Filter, the
+ * neutral default, and filled once the knobs do something else. */
+#BeatFX_CfxRow {
+  margin: 4px 0 0 0;
+  qproperty-layoutAlignment: 'AlignVCenter';
+  qproperty-layoutSpacing: 4;
+}
+
+#BeatFX_CfxLabel {
+  color: #a7a9ac;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+#BeatFX_CfxMode {
+  background-color: transparent;
+  border: 2px solid #855ea7;
+  border-radius: 4px;
+  color: #a7a9ac;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+#BeatFX_CfxMode[displayValue="1"],
+#BeatFX_CfxMode[displayValue="2"] {
+  background-color: #855ea7;
+  color: #e7e8e9;
+}
+
+#BeatFX_CfxMode[pressed="true"] {
+  background-color: #5d3b7a;
+  color: #e7e8e9;
+}
+
 #BeatFX_MixMeter {
   padding: 0 1px;
 }

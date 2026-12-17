@@ -657,6 +657,12 @@ to live on the unit.
   parameters a common "period in beats" unit, converting to each effect's native
   encoding and reporting the value the engine actually clamped to.
 - New **CFX Filter** effect.
+- **CFX mode** (`[BiteDJ],cfx_mode`, the CFX button on the FX page, saved): the
+  controller's FILTER knobs act as Filter, Crush (the filter plus a bit crusher
+  that deepens with travel) or Sweep (a band-pass that narrows and moves down to
+  the left, up to the right) on every deck. The mode lives in the CFX Filter
+  effect, so the mappings are unchanged; each press of the button, or of a
+  controller button mapped to the control, steps to the next mode.
 - Per-effect parameters persist across BeatFX switches.
 - FX pane split into FX and Pitch, with pitch up/down in the UI; later split again
   into Key vs. FX sub-panels, with tests for keyfx. Fixed slight row expansion when

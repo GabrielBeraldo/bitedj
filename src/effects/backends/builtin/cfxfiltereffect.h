@@ -1,5 +1,6 @@
 #pragma once
 
+#include "control/pollingcontrolproxy.h"
 #include "effects/backends/effectprocessor.h"
 #include "util/class.h"
 #include "util/samplebuffer.h"
@@ -19,11 +20,17 @@ struct CFXFilterGroupState : public EffectState {
     double m_loFreq;
     double m_q;
     double m_hiFreq;
+
+    // Crush's sample-and-hold: the last kept frame and how far the next one
+    // is. The accumulator starts full, so engaging Crush samples at once.
+    CSAMPLE m_crushHoldL;
+    CSAMPLE m_crushHoldR;
+    double m_crushAccumulator;
 };
 
 class CFXFilterEffect : public EffectProcessorImpl<CFXFilterGroupState> {
   public:
-    CFXFilterEffect() = default;
+    CFXFilterEffect();
     ~CFXFilterEffect() override = default;
 
     static QString getId();
@@ -48,6 +55,9 @@ class CFXFilterEffect : public EffectProcessorImpl<CFXFilterGroupState> {
     EngineEffectParameterPointer m_pLPF;
     EngineEffectParameterPointer m_pQ;
     EngineEffectParameterPointer m_pHPF;
+
+    // [BiteDJ],cfx_mode: Filter, Crush or Sweep, see effects/cfxmode.h.
+    PollingControlProxy m_pCfxMode;
 
     DISALLOW_COPY_AND_ASSIGN(CFXFilterEffect);
 };
