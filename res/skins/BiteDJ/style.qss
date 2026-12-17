@@ -639,7 +639,8 @@ WPushButton[value="1"]:hover {
   text-transform: uppercase;
 }
 
-#BeatFX_CfxMode {
+#BeatFX_CfxMode,
+#BeatFX_CfxModeCompact {
   background-color: transparent;
   border: 2px solid #855ea7;
   border-radius: 4px;
@@ -650,14 +651,23 @@ WPushButton[value="1"]:hover {
 }
 
 #BeatFX_CfxMode[displayValue="1"],
-#BeatFX_CfxMode[displayValue="2"] {
+#BeatFX_CfxMode[displayValue="2"],
+#BeatFX_CfxModeCompact[displayValue="1"],
+#BeatFX_CfxModeCompact[displayValue="2"] {
   background-color: #855ea7;
   color: #e7e8e9;
 }
 
-#BeatFX_CfxMode[pressed="true"] {
+#BeatFX_CfxMode[pressed="true"],
+#BeatFX_CfxModeCompact[pressed="true"] {
   background-color: #5d3b7a;
   color: #e7e8e9;
+}
+
+/* Four decks share the row: tighter type, no side padding. */
+#BeatFX_CfxModeCompact {
+  font-size: 12px;
+  padding: 0;
 }
 
 #BeatFX_MixMeter {
