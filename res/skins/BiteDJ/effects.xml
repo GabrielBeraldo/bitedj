@@ -153,9 +153,10 @@
 
                   <!-- One CFX button per deck: what that deck's FILTER knob
                        does, Filter, Crush or Sweep, each tap stepping to the
-                       next (templates/cfx_deck_button.xml). Decks 3 and 4
-                       only with four decks, which also hides the CFX label so
-                       the four buttons get the row. -->
+                       next (templates/cfx_deck_button.xml). Two rows on the
+                       same controls: with two decks, the CFX label and full
+                       names; with four, no label and short names, so four
+                       buttons fit the 224px panel. -->
                   <WidgetGroup>
                     <ObjectName>BeatFX_CfxRow</ObjectName>
                     <Layout>horizontal</Layout>
@@ -165,45 +166,66 @@
                         <ObjectName>BeatFX_CfxLabel</ObjectName>
                         <Text>CFX</Text>
                         <Size>36f,me</Size>
-                        <Connection>
-                          <ConfigKey>[BiteDJ],four_decks</ConfigKey>
-                          <BindProperty>visible</BindProperty>
-                          <Transform><Not/></Transform>
-                        </Connection>
                       </Label>
                       <Template src="skin:templates/cfx_deck_button.xml">
                         <SetVariable name="deck">1</SetVariable>
+                        <SetVariable name="ObjectName">BeatFX_CfxMode</SetVariable>
+                        <SetVariable name="filter">1 Filter</SetVariable>
+                        <SetVariable name="crush">1 Crush</SetVariable>
+                        <SetVariable name="sweep">1 Sweep</SetVariable>
                       </Template>
                       <Template src="skin:templates/cfx_deck_button.xml">
                         <SetVariable name="deck">2</SetVariable>
+                        <SetVariable name="ObjectName">BeatFX_CfxMode</SetVariable>
+                        <SetVariable name="filter">2 Filter</SetVariable>
+                        <SetVariable name="crush">2 Crush</SetVariable>
+                        <SetVariable name="sweep">2 Sweep</SetVariable>
                       </Template>
-                      <WidgetGroup>
-                        <Layout>horizontal</Layout>
-                        <Size>0me,32f</Size>
-                        <Children>
-                          <Template src="skin:templates/cfx_deck_button.xml">
-                            <SetVariable name="deck">3</SetVariable>
-                          </Template>
-                        </Children>
-                        <Connection>
-                          <ConfigKey>[BiteDJ],four_decks</ConfigKey>
-                          <BindProperty>visible</BindProperty>
-                        </Connection>
-                      </WidgetGroup>
-                      <WidgetGroup>
-                        <Layout>horizontal</Layout>
-                        <Size>0me,32f</Size>
-                        <Children>
-                          <Template src="skin:templates/cfx_deck_button.xml">
-                            <SetVariable name="deck">4</SetVariable>
-                          </Template>
-                        </Children>
-                        <Connection>
-                          <ConfigKey>[BiteDJ],four_decks</ConfigKey>
-                          <BindProperty>visible</BindProperty>
-                        </Connection>
-                      </WidgetGroup>
                     </Children>
+                    <Connection>
+                      <ConfigKey>[BiteDJ],four_decks</ConfigKey>
+                      <BindProperty>visible</BindProperty>
+                      <Transform><Not/></Transform>
+                    </Connection>
+                  </WidgetGroup>
+                  <WidgetGroup>
+                    <ObjectName>BeatFX_CfxRow</ObjectName>
+                    <Layout>horizontal</Layout>
+                    <Size>0me,36f</Size>
+                    <Children>
+                      <Template src="skin:templates/cfx_deck_button.xml">
+                        <SetVariable name="deck">1</SetVariable>
+                        <SetVariable name="ObjectName">BeatFX_CfxModeCompact</SetVariable>
+                        <SetVariable name="filter">1 FLT</SetVariable>
+                        <SetVariable name="crush">1 CRSH</SetVariable>
+                        <SetVariable name="sweep">1 SWP</SetVariable>
+                      </Template>
+                      <Template src="skin:templates/cfx_deck_button.xml">
+                        <SetVariable name="deck">2</SetVariable>
+                        <SetVariable name="ObjectName">BeatFX_CfxModeCompact</SetVariable>
+                        <SetVariable name="filter">2 FLT</SetVariable>
+                        <SetVariable name="crush">2 CRSH</SetVariable>
+                        <SetVariable name="sweep">2 SWP</SetVariable>
+                      </Template>
+                      <Template src="skin:templates/cfx_deck_button.xml">
+                        <SetVariable name="deck">3</SetVariable>
+                        <SetVariable name="ObjectName">BeatFX_CfxModeCompact</SetVariable>
+                        <SetVariable name="filter">3 FLT</SetVariable>
+                        <SetVariable name="crush">3 CRSH</SetVariable>
+                        <SetVariable name="sweep">3 SWP</SetVariable>
+                      </Template>
+                      <Template src="skin:templates/cfx_deck_button.xml">
+                        <SetVariable name="deck">4</SetVariable>
+                        <SetVariable name="ObjectName">BeatFX_CfxModeCompact</SetVariable>
+                        <SetVariable name="filter">4 FLT</SetVariable>
+                        <SetVariable name="crush">4 CRSH</SetVariable>
+                        <SetVariable name="sweep">4 SWP</SetVariable>
+                      </Template>
+                    </Children>
+                    <Connection>
+                      <ConfigKey>[BiteDJ],four_decks</ConfigKey>
+                      <BindProperty>visible</BindProperty>
+                    </Connection>
                   </WidgetGroup>
 
                   <!-- The Beat FX picker, labelled FX in the same column as
