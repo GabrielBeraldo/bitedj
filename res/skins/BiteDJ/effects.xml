@@ -145,6 +145,12 @@
                 <Size>0me,min</Size>
                 <Children>
 
+                  <!-- Gap under the FX / KEY / GRID tabs: the tab bar's own
+                       margin does not separate it from a bordered button. -->
+                  <WidgetGroup>
+                    <Size>0me,8f</Size>
+                  </WidgetGroup>
+
                   <!-- What the controller's CFX (FILTER) knobs do on every
                        deck: Filter, Crush or Sweep. [BiteDJ],cfx_mode is a
                        3-state toggle, so each tap steps to the next mode and
@@ -183,14 +189,29 @@
                     </Children>
                   </WidgetGroup>
 
-                  <EffectSelector>
-                    <ObjectName>EffectSelector</ObjectName>
-                    <EffectRack>1</EffectRack>
-                    <EffectUnit>1</EffectUnit>
-                    <Effect>1</Effect>
-                    <Elide>right</Elide>
-                    <Size>0me,32f</Size>
-                  </EffectSelector>
+                  <!-- The Beat FX picker, labelled FX in the same column as
+                       CFX above it, so the two rows read as the controller's
+                       two kinds of effect. -->
+                  <WidgetGroup>
+                    <ObjectName>BeatFX_FxRow</ObjectName>
+                    <Layout>horizontal</Layout>
+                    <Size>0me,36f</Size>
+                    <Children>
+                      <Label>
+                        <ObjectName>BeatFX_FxLabel</ObjectName>
+                        <Text>FX</Text>
+                        <Size>36f,me</Size>
+                      </Label>
+                      <EffectSelector>
+                        <ObjectName>EffectSelector</ObjectName>
+                        <EffectRack>1</EffectRack>
+                        <EffectUnit>1</EffectUnit>
+                        <Effect>1</Effect>
+                        <Elide>right</Elide>
+                        <Size>0me,32f</Size>
+                      </EffectSelector>
+                    </Children>
+                  </WidgetGroup>
 
                   <WidgetGroup>
                     <ObjectName>BeatFX_DeckRouting</ObjectName>
