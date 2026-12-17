@@ -84,4 +84,22 @@ TEST_F(EffectSlotNewParameterTest, ParameterMissingFromPresetIsLoaded) {
     EXPECT_EQ(0.0, get("parameter3_loaded"));
 }
 
+// A deck's default QuickEffect is the CFX Filter with its mode on a button
+// slot, and the deck's CFX button (button_parameter1) reaches the effect.
+TEST_F(EffectSlotNewParameterTest, DefaultQuickEffectModeFollowsItsButton) {
+    ASSERT_EQ(CFXFilterEffect::getId(), m_pSlot->id());
+    ASSERT_EQ(1.0, get("button_parameter1_loaded"));
+
+    ControlObject::set(ConfigKey(m_pSlot->getGroup(), "button_parameter1"), 2.0);
+
+    double mode = -1.0;
+    for (const auto& pParameter :
+            m_pSlot->getLoadedParameters().value(EffectParameterType::Button)) {
+        if (pParameter->manifest()->id() == QStringLiteral("mode")) {
+            mode = pParameter->getValue();
+        }
+    }
+    EXPECT_EQ(2.0, mode);
+}
+
 } // namespace
