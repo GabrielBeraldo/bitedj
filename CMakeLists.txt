@@ -1562,6 +1562,8 @@ if(BUILD_TESTING)
     src/test/broadcastprofile_test.cpp
     src/test/broadcastsettings_test.cpp
     src/test/cache_test.cpp
+    src/test/cfxfiltereffect_test.cpp
+    src/test/cfxmode_test.cpp
     src/test/channelhandle_test.cpp
     src/test/chrono_clock_resolution_test.cpp
     src/test/colorconfig_test.cpp
