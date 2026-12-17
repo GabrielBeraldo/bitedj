@@ -5,8 +5,8 @@
 
   FX  — single-column BeatFX for [EffectRack1_EffectUnit1_Effect1]. The
         header pins the effect picker, deck routing, mix meter, and
-        Active toggle, under a CFX row for the mode the controller's
-        filter knobs use ([BiteDJ],cfx_mode); below it a drag-scrollable
+        Active toggle, under a CFX row with each deck's filter-knob mode
+        (templates/cfx_deck_button.xml); below it a drag-scrollable
         list exposes every loaded parameter: Beats-typed bucket pickers first
         (templates/effect_param_row.xml), then button parameters such as
         Quantize and Triplets (effect_button_param_row.xml), then the
@@ -151,10 +151,11 @@
                     <Size>0me,8f</Size>
                   </WidgetGroup>
 
-                  <!-- What the controller's CFX (FILTER) knobs do on every
-                       deck: Filter, Crush or Sweep. [BiteDJ],cfx_mode is a
-                       3-state toggle, so each tap steps to the next mode and
-                       wraps, the same as a controller button mapped to it. -->
+                  <!-- One CFX button per deck: what that deck's FILTER knob
+                       does, Filter, Crush or Sweep, each tap stepping to the
+                       next (templates/cfx_deck_button.xml). Decks 3 and 4
+                       only with four decks, which also hides the CFX label so
+                       the four buttons get the row. -->
                   <WidgetGroup>
                     <ObjectName>BeatFX_CfxRow</ObjectName>
                     <Layout>horizontal</Layout>
@@ -164,28 +165,44 @@
                         <ObjectName>BeatFX_CfxLabel</ObjectName>
                         <Text>CFX</Text>
                         <Size>36f,me</Size>
-                      </Label>
-                      <PushButton>
-                        <ObjectName>BeatFX_CfxMode</ObjectName>
-                        <Size>0me,32f</Size>
-                        <NumberStates>3</NumberStates>
-                        <State>
-                          <Number>0</Number>
-                          <Text>Filter</Text>
-                        </State>
-                        <State>
-                          <Number>1</Number>
-                          <Text>Crush</Text>
-                        </State>
-                        <State>
-                          <Number>2</Number>
-                          <Text>Sweep</Text>
-                        </State>
                         <Connection>
-                          <ConfigKey>[BiteDJ],cfx_mode</ConfigKey>
-                          <EmitOnDownPress>true</EmitOnDownPress>
+                          <ConfigKey>[BiteDJ],four_decks</ConfigKey>
+                          <BindProperty>visible</BindProperty>
+                          <Transform><Not/></Transform>
                         </Connection>
-                      </PushButton>
+                      </Label>
+                      <Template src="skin:templates/cfx_deck_button.xml">
+                        <SetVariable name="deck">1</SetVariable>
+                      </Template>
+                      <Template src="skin:templates/cfx_deck_button.xml">
+                        <SetVariable name="deck">2</SetVariable>
+                      </Template>
+                      <WidgetGroup>
+                        <Layout>horizontal</Layout>
+                        <Size>0me,32f</Size>
+                        <Children>
+                          <Template src="skin:templates/cfx_deck_button.xml">
+                            <SetVariable name="deck">3</SetVariable>
+                          </Template>
+                        </Children>
+                        <Connection>
+                          <ConfigKey>[BiteDJ],four_decks</ConfigKey>
+                          <BindProperty>visible</BindProperty>
+                        </Connection>
+                      </WidgetGroup>
+                      <WidgetGroup>
+                        <Layout>horizontal</Layout>
+                        <Size>0me,32f</Size>
+                        <Children>
+                          <Template src="skin:templates/cfx_deck_button.xml">
+                            <SetVariable name="deck">4</SetVariable>
+                          </Template>
+                        </Children>
+                        <Connection>
+                          <ConfigKey>[BiteDJ],four_decks</ConfigKey>
+                          <BindProperty>visible</BindProperty>
+                        </Connection>
+                      </WidgetGroup>
                     </Children>
                   </WidgetGroup>
 

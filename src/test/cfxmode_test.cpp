@@ -4,16 +4,16 @@
 
 namespace {
 
-// Out-of-range values (an old or hand-edited mixxx.cfg) fall back to Filter,
-// which is what the knobs did before the setting existed.
-TEST(CfxModeTest, ControlValueMapsToMode) {
-    EXPECT_EQ(CfxMode::Filter, CfxCurve::modeFromControlValue(0.0));
-    EXPECT_EQ(CfxMode::Crush, CfxCurve::modeFromControlValue(1.0));
-    EXPECT_EQ(CfxMode::Sweep, CfxCurve::modeFromControlValue(2.0));
-    EXPECT_EQ(CfxMode::Filter, CfxCurve::modeFromControlValue(3.0));
-    EXPECT_EQ(CfxMode::Filter, CfxCurve::modeFromControlValue(-1.0));
+// Out-of-range values (a hand-edited effects.xml) fall back to Filter, which
+// is what the knobs did before the mode existed.
+TEST(CfxModeTest, ParameterValueMapsToMode) {
+    EXPECT_EQ(CfxMode::Filter, CfxCurve::modeFromParameterValue(0.0));
+    EXPECT_EQ(CfxMode::Crush, CfxCurve::modeFromParameterValue(1.0));
+    EXPECT_EQ(CfxMode::Sweep, CfxCurve::modeFromParameterValue(2.0));
+    EXPECT_EQ(CfxMode::Filter, CfxCurve::modeFromParameterValue(3.0));
+    EXPECT_EQ(CfxMode::Filter, CfxCurve::modeFromParameterValue(-1.0));
     EXPECT_EQ(CfxMode::Filter,
-            CfxCurve::modeFromControlValue(CfxCurve::kModeDefault));
+            CfxCurve::modeFromParameterValue(CfxCurve::kModeDefault));
 }
 
 // At the detent, and in the dead zone just off it, Crush is clean: full bit

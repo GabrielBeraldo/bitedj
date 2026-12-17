@@ -6,7 +6,6 @@
 #include <cmath>
 #include <vector>
 
-#include "control/controlobject.h"
 #include "effects/backends/effectmanifest.h"
 #include "effects/cfxmode.h"
 #include "engine/effects/engineeffectparameter.h"
@@ -21,13 +20,11 @@ constexpr auto kSampleRate = mixxx::audio::SampleRate(44100);
 constexpr SINT kFramesPerBuffer = 1024;
 
 // The CFX Filter effect run directly, the way the engine runs a deck's
-// QuickEffect, with [BiteDJ],cfx_mode standing in for the one EffectsManager
-// creates.
+// QuickEffect.
 class CfxFilterEffectTest : public MixxxTest {
   protected:
     CfxFilterEffectTest()
-            : m_mode(ConfigKey(CfxCurve::kModeGroup, CfxCurve::kModeKey)),
-              m_engineParameters(kSampleRate, kFramesPerBuffer) {
+            : m_engineParameters(kSampleRate, kFramesPerBuffer) {
         const EffectManifestPointer pManifest = CFXFilterEffect::getManifest();
         for (const auto& pParameter : pManifest->parameters()) {
             m_parameters.insert(pParameter->id(),
@@ -47,7 +44,7 @@ class CfxFilterEffectTest : public MixxxTest {
     // Runs `buffers` buffers of a stereo sine at `hz` through a fresh deck
     // state and returns the last one, by then past the filters' settling.
     std::vector<CSAMPLE> render(CfxMode mode, double knob, double hz, int buffers = 12) {
-        m_mode.set(static_cast<double>(mode));
+        m_parameters.value("mode")->setValue(static_cast<double>(mode));
         setKnob(knob);
         CFXFilterGroupState state(m_engineParameters);
         const SINT samples = m_engineParameters.samplesPerBuffer();
@@ -80,7 +77,6 @@ class CfxFilterEffectTest : public MixxxTest {
         return std::sqrt(sum / buffer.size());
     }
 
-    ControlObject m_mode;
     mixxx::EngineParameters m_engineParameters;
     QMap<QString, EngineEffectParameterPointer> m_parameters;
     std::unique_ptr<CFXFilterEffect> m_effect;
@@ -89,6 +85,23 @@ class CfxFilterEffectTest : public MixxxTest {
 
 // With the knob at its detent the deck is untouched whatever the mode, so a
 // mode change never colours a deck nobody is using the knob on.
+// The mode is the effect's own button parameter, so each deck's QuickEffect
+// has its own: button_parameter1, defaulting to Filter.
+TEST_F(CfxFilterEffectTest, ModeIsAButtonParameterDefaultingToFilter) {
+    const EffectManifestPointer pManifest = CFXFilterEffect::getManifest();
+    int buttons = 0;
+    for (const auto& pParameter : pManifest->parameters()) {
+        if (pParameter->parameterType() != EffectParameterType::Button) {
+            continue;
+        }
+        ++buttons;
+        EXPECT_EQ(QStringLiteral("mode"), pParameter->id());
+        EXPECT_DOUBLE_EQ(CfxCurve::kModeDefault, pParameter->getDefault());
+        EXPECT_EQ(CfxCurve::kModeCount, pParameter->getSteps().size());
+    }
+    EXPECT_EQ(1, buttons);
+}
+
 TEST_F(CfxFilterEffectTest, DetentIsTransparentInEveryMode) {
     for (const CfxMode mode : {CfxMode::Filter, CfxMode::Crush, CfxMode::Sweep}) {
         const std::vector<CSAMPLE> output = render(mode, 0.5, 440.0);

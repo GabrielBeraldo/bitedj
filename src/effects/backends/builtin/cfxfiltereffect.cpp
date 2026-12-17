@@ -79,7 +79,7 @@ EffectManifestPointer CFXFilterEffect::getManifest() {
     pManifest->setVersion("1.0");
     pManifest->setDescription(
             QObject::tr("A resonant high-pass/low-pass filter modeled from rekordbox "
-                        "CFX measurements. The CFX setting turns it into a "
+                        "CFX measurements. Its mode turns it into a "
                         "bit crusher or a band-pass sweep."));
     pManifest->setEffectRampsFromDry(true);
     pManifest->setMetaknobDefault(0.5);
@@ -115,6 +115,21 @@ EffectManifestPointer CFXFilterEffect::getManifest() {
     hpf->setNeutralPointOnScale(0.0);
     hpf->setRange(0.0, 0.0, 1.0);
 
+    // A button parameter, so each deck's QuickEffect has its own:
+    // button_parameter1 on [QuickEffectRack1_[ChannelN]_Effect1].
+    EffectManifestParameterPointer mode = pManifest->addParameter();
+    mode->setId("mode");
+    mode->setName(QObject::tr("CFX Mode"));
+    mode->setShortName(QObject::tr("Mode"));
+    mode->setDescription(QObject::tr(
+            "What the knob does: filter, filter with a bit crusher, or a "
+            "band-pass sweep."));
+    mode->setValueScaler(EffectManifestParameter::ValueScaler::Toggle);
+    mode->setRange(0, CfxCurve::kModeDefault, CfxCurve::kModeCount - 1);
+    mode->appendStep(qMakePair(QObject::tr("Filter"), static_cast<int>(CfxMode::Filter)));
+    mode->appendStep(qMakePair(QObject::tr("Crush"), static_cast<int>(CfxMode::Crush)));
+    mode->appendStep(qMakePair(QObject::tr("Sweep"), static_cast<int>(CfxMode::Sweep)));
+
     return pManifest;
 }
 
@@ -139,15 +154,12 @@ CFXFilterGroupState::~CFXFilterGroupState() noexcept {
     delete m_pHighFilter;
 }
 
-CFXFilterEffect::CFXFilterEffect()
-        : m_pCfxMode(CfxCurve::kModeGroup, CfxCurve::kModeKey) {
-}
-
 void CFXFilterEffect::loadEngineEffectParameters(
         const QMap<QString, EngineEffectParameterPointer>& parameters) {
     m_pLPF = parameters.value("lpf");
     m_pQ = parameters.value("q");
     m_pHPF = parameters.value("hpf");
+    m_pMode = parameters.value("mode");
 }
 
 void CFXFilterEffect::processChannel(
@@ -164,7 +176,7 @@ void CFXFilterEffect::processChannel(
     const double hpfPosition =
             enableState == EffectEnableState::Disabling ? 0.0 : m_pHPF->value();
     const double q = m_pQ->value();
-    const CfxMode mode = CfxCurve::modeFromControlValue(m_pCfxMode.get());
+    const CfxMode mode = CfxCurve::modeFromParameterValue(m_pMode->value());
 
     // lpf runs from 1 at the detent to 0 at the left stop, hpf from 0 at the
     // detent to 1 at the right stop: how far the knob is turned each way.
