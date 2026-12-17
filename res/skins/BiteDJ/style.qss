@@ -621,9 +621,9 @@ WPushButton[value="1"]:hover {
   text-transform: uppercase;
 }
 
-/* CFX mode for the controller's filter knobs: one button that cycles
+/* CFX mode for each deck's filter knob: a button per deck that cycles
  * Filter / Crush / Sweep. Outlined in the panel's accent while Filter, the
- * neutral default, and filled once the knobs do something else. */
+ * neutral default, and filled once the knob does something else. */
 #BeatFX_CfxRow,
 #BeatFX_FxRow {
   margin: 0 0 4px 0;

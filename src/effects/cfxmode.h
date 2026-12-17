@@ -1,13 +1,13 @@
 #pragma once
 
-#include <QString>
 #include <algorithm>
 #include <cmath>
 
 /// What a deck's CFX knob (the FILTER knob on the DDJ-400 / FLX4, super1 of
-/// [QuickEffectRack1_[ChannelN]]) does. One global choice for every deck, the
-/// way a CFX type is picked on a Pioneer mixer, read by the CFX Filter effect
-/// that is every deck's default QuickEffect.
+/// [QuickEffectRack1_[ChannelN]]) does. A parameter of the CFX Filter effect,
+/// every deck's default QuickEffect, so each deck has its own:
+/// [QuickEffectRack1_[ChannelN]_Effect1],button_parameter1, saved with the
+/// deck's QuickEffect in effects.xml.
 ///
 /// The knob mapping does not change between modes: the effect keeps its lpf /
 /// hpf parameters, linked left and right of the centre detent, and reads them
@@ -25,19 +25,13 @@ enum class CfxMode {
 
 namespace CfxCurve {
 
-/// [BiteDJ],cfx_mode — 0 = Filter, 1 = Crush, 2 = Sweep. Owned by
-/// EffectsManager for the same reason as [BiteDJ],eq_mode: the effect polls
-/// it from the audio thread and is instantiated inside EffectsManager::setup().
-/// A toggling push button with kModeCount states, so every press of a skin or
-/// controller button steps to the next mode and wraps.
-const QString kModeGroup = QStringLiteral("[BiteDJ]");
-const QString kModeKey = QStringLiteral("cfx_mode");
+/// The effect's "mode" parameter: 0 = Filter, 1 = Crush, 2 = Sweep.
 constexpr int kModeCount = 3;
 
 /// Filter is what the knob has always done.
 constexpr double kModeDefault = static_cast<double>(CfxMode::Filter);
 
-inline CfxMode modeFromControlValue(double value) {
+inline CfxMode modeFromParameterValue(double value) {
     const int index = static_cast<int>(std::lround(value));
     if (index < 0 || index >= kModeCount) {
         return CfxMode::Filter;

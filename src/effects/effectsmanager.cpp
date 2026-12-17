@@ -8,7 +8,6 @@
 #include <unistd.h>
 
 #include "effects/backends/builtin/graphiceqeffect.h"
-#include "effects/cfxmode.h"
 #include "effects/chains/equalizereffectchain.h"
 #include "effects/chains/outputeffectchain.h"
 #include "effects/chains/quickeffectchain.h"
@@ -82,23 +81,6 @@ EffectsManager::EffectsManager(
             m_pEqMode.get(),
             [this, eqModeKey](double value) {
                 m_pConfig->setValue(eqModeKey, value != 0.0 ? 1 : 0);
-            });
-
-    // What the CFX (FILTER) knobs do: Filter, Crush or Sweep. A toggle with
-    // one state per mode, so a skin or controller button press steps to the
-    // next one and wraps. Seeded and saved like eq_mode.
-    const ConfigKey cfxModeKey(CfxCurve::kModeGroup, CfxCurve::kModeKey);
-    m_pCfxMode = std::make_unique<ControlPushButton>(cfxModeKey);
-    m_pCfxMode->setButtonMode(ControlPushButton::TOGGLE);
-    m_pCfxMode->setStates(CfxCurve::kModeCount);
-    m_pCfxMode->set(static_cast<double>(CfxCurve::modeFromControlValue(
-            m_pConfig->getValue(cfxModeKey, CfxCurve::kModeDefault))));
-    QObject::connect(m_pCfxMode.get(),
-            &ControlObject::valueChanged,
-            m_pCfxMode.get(),
-            [this, cfxModeKey](double value) {
-                m_pConfig->setValue(cfxModeKey,
-                        static_cast<int>(CfxCurve::modeFromControlValue(value)));
             });
 }
 
