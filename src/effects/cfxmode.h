@@ -6,8 +6,9 @@
 /// What a deck's CFX knob (the FILTER knob on the DDJ-400 / FLX4, super1 of
 /// [QuickEffectRack1_[ChannelN]]) does. A parameter of the CFX Filter effect,
 /// every deck's default QuickEffect, so each deck has its own:
-/// [QuickEffectRack1_[ChannelN]_Effect1],button_parameter1, saved with the
-/// deck's QuickEffect in effects.xml.
+/// [QuickEffectRack1_[ChannelN]_Effect1],button_parameter1. Not saved: Mixxx
+/// stores a deck's QuickEffect by preset name only, so like keylock and
+/// quantize every deck starts each launch on Filter.
 ///
 /// The knob mapping does not change between modes: the effect keeps its lpf /
 /// hpf parameters, linked left and right of the centre detent, and reads them
