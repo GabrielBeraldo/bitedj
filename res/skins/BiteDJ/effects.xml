@@ -5,9 +5,9 @@
 
   FX  — single-column BeatFX for [EffectRack1_EffectUnit1_Effect1]. The
         header pins the effect picker, deck routing, mix meter, and
-        Active toggle, plus the CFX mode the controller's filter knobs use
-        ([BiteDJ],cfx_mode); below it a drag-scrollable list exposes every
-        loaded parameter: Beats-typed bucket pickers first
+        Active toggle, under a CFX row for the mode the controller's
+        filter knobs use ([BiteDJ],cfx_mode); below it a drag-scrollable
+        list exposes every loaded parameter: Beats-typed bucket pickers first
         (templates/effect_param_row.xml), then button parameters such as
         Quantize and Triplets (effect_button_param_row.xml), then the
         remaining knobs (effect_knob_param_row.xml).
@@ -144,6 +144,44 @@
                 <Layout>vertical</Layout>
                 <Size>0me,min</Size>
                 <Children>
+
+                  <!-- What the controller's CFX (FILTER) knobs do on every
+                       deck: Filter, Crush or Sweep. [BiteDJ],cfx_mode is a
+                       3-state toggle, so each tap steps to the next mode and
+                       wraps, the same as a controller button mapped to it. -->
+                  <WidgetGroup>
+                    <ObjectName>BeatFX_CfxRow</ObjectName>
+                    <Layout>horizontal</Layout>
+                    <Size>0me,36f</Size>
+                    <Children>
+                      <Label>
+                        <ObjectName>BeatFX_CfxLabel</ObjectName>
+                        <Text>CFX</Text>
+                        <Size>36f,me</Size>
+                      </Label>
+                      <PushButton>
+                        <ObjectName>BeatFX_CfxMode</ObjectName>
+                        <Size>0me,32f</Size>
+                        <NumberStates>3</NumberStates>
+                        <State>
+                          <Number>0</Number>
+                          <Text>Filter</Text>
+                        </State>
+                        <State>
+                          <Number>1</Number>
+                          <Text>Crush</Text>
+                        </State>
+                        <State>
+                          <Number>2</Number>
+                          <Text>Sweep</Text>
+                        </State>
+                        <Connection>
+                          <ConfigKey>[BiteDJ],cfx_mode</ConfigKey>
+                          <EmitOnDownPress>true</EmitOnDownPress>
+                        </Connection>
+                      </PushButton>
+                    </Children>
+                  </WidgetGroup>
 
                   <EffectSelector>
                     <ObjectName>EffectSelector</ObjectName>
@@ -295,45 +333,6 @@
                       </VuMeter>
                     </Children>
                   </WidgetGroup>
-
-                  <!-- What the controller's CFX (FILTER) knobs do on every
-                       deck: Filter, Crush or Sweep. [BiteDJ],cfx_mode is a
-                       3-state toggle, so each tap steps to the next mode and
-                       wraps, the same as a controller button mapped to it. -->
-                  <WidgetGroup>
-                    <ObjectName>BeatFX_CfxRow</ObjectName>
-                    <Layout>horizontal</Layout>
-                    <Size>0me,36f</Size>
-                    <Children>
-                      <Label>
-                        <ObjectName>BeatFX_CfxLabel</ObjectName>
-                        <Text>CFX</Text>
-                        <Size>36f,me</Size>
-                      </Label>
-                      <PushButton>
-                        <ObjectName>BeatFX_CfxMode</ObjectName>
-                        <Size>0me,32f</Size>
-                        <NumberStates>3</NumberStates>
-                        <State>
-                          <Number>0</Number>
-                          <Text>Filter</Text>
-                        </State>
-                        <State>
-                          <Number>1</Number>
-                          <Text>Crush</Text>
-                        </State>
-                        <State>
-                          <Number>2</Number>
-                          <Text>Sweep</Text>
-                        </State>
-                        <Connection>
-                          <ConfigKey>[BiteDJ],cfx_mode</ConfigKey>
-                          <EmitOnDownPress>true</EmitOnDownPress>
-                        </Connection>
-                      </PushButton>
-                    </Children>
-                  </WidgetGroup>
-
                 </Children>
               </WidgetGroup>
 
