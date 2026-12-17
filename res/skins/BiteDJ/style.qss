@@ -641,7 +641,7 @@ WPushButton[value="1"]:hover {
  * Filter / Crush / Sweep. Outlined in the panel's accent while Filter, the
  * neutral default, and filled once the knobs do something else. */
 #BeatFX_CfxRow {
-  margin: 4px 0 0 0;
+  margin: 0 0 4px 0;
   qproperty-layoutAlignment: 'AlignVCenter';
   qproperty-layoutSpacing: 4;
 }
